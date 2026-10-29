@@ -1,5 +1,55 @@
 <h1>Categories</h1>
 
-<ul *ngFor="let item of categories()">
-  <li>{{item.categoryName}}</li>
-</ul>
+<table class="table table-bordered table-hover">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Category Name</th>
+      <th>Options</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of categories(); let i=index;">
+      <th>{{i+1}}</th>
+      <td>{{item.categoryName}}</td>
+      <td>
+
+          <button class="btn btn-outline-danger">Delete</button>
+          <button class="btn btn-outline-info">Edit</button>
+
+      </td>
+    </tr>
+  </tbody>
+
+  </table>
+
+  <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createModal">New Category</button>
+
+
+<!-- Create Modal -->
+<div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="createModalLabel">Create New Category</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+ <form #createForm="ngForm" (ngSubmit)="createCategory(); createForm.resetForm()">
+      <div class="form-group">
+        <label>Category Name</label>
+        <input type="text" class="form-control" name="categoryName" [(ngModel)]="newCategory.categoryName" required="">
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> <i class="fa fa-times"></i> Close</button>
+        <button type="button" type="submit"  class="btn btn-primary"> <i class="fa fa-save"></i> Save changes</button>
+      </div>
+</form>
+      </div>
+
+    </div>
+
+  </div></div>

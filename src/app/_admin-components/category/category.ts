@@ -1,4 +1,4 @@
-import { CategoryDto } from '../../_models/category';
+import { CategoryDto } from './../../_models/category';
 import { CategoryService } from './../../_services/category-service';
 import { Component, signal } from '@angular/core';
 
@@ -9,11 +9,14 @@ import { Component, signal } from '@angular/core';
   styleUrl: './category.css',
 })
 export class Category {
-  categories = signal<CategoryDto[]>([]);
+
 
   constructor(private categoryService: CategoryService) {
     this.getCategories();
   }
+
+  categories = signal<CategoryDto[]>([]);
+  newCategory: CategoryDto=new CategoryDto();
 
   getCategories() {
     this.categoryService.getCategories().subscribe({
@@ -22,4 +25,11 @@ export class Category {
     });
   }
 
+  createCategory(){
+      this.categoryService.create(this.newCategory).subscribe({
+        next: result =>
+  this.categories.update(items => [...items, result.data]),
+        error:result =>console.log(result.errors)
+      })
+  }
 }

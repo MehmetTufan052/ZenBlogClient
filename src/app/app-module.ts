@@ -8,10 +8,11 @@ import { MainLayout } from './_layouts/main-layout/main-layout';
 import { Home } from './_main-components/home/home';
 import { Category } from './_admin-components/category/category';
 import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [App, AdminLayout, MainLayout, Home, Category],
-  imports: [BrowserModule, AppRoutingModule],
+  imports: [BrowserModule, AppRoutingModule,FormsModule],
   providers: [provideBrowserGlobalErrorListeners(),
     provideHttpClient(withInterceptorsFromDi())
   ],
