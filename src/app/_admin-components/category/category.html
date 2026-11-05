@@ -14,7 +14,7 @@
       <td>{{item.categoryName}}</td>
       <td>
 
-          <button class="btn btn-outline-danger">Delete</button>
+          <button class="btn btn-outline-danger" (click)="delete(item.id)">Delete</button>
           <button class="btn btn-outline-info">Edit</button>
 
       </td>
@@ -23,7 +23,7 @@
 
   </table>
 
-  <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createModal">New Category</button>
+  <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createModal" (click)="errors.set([])">New Category</button>
 
 
 <!-- Create Modal -->
@@ -40,11 +40,14 @@
       <div class="form-group">
         <label>Category Name</label>
         <input type="text" class="form-control" name="categoryName" [(ngModel)]="newCategory.categoryName" required="">
+        <div *ngIf="errors()[0]?.propertyName==='CategoryName'">
+          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        </div>
 
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> <i class="fa fa-times"></i> Close</button>
+        <button type="button" class="btn btn-secondary" > <i class="fa fa-times"></i> Close</button>
         <button type="button" type="submit"  class="btn btn-primary"> <i class="fa fa-save"></i> Save changes</button>
       </div>
 </form>

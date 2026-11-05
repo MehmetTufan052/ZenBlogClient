@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { Blog } from './_models/blog';
+declare const alertify :any;
 
 @Component({
   selector: 'app-root',
@@ -9,5 +10,10 @@ import { Blog } from './_models/blog';
 })
 export class App {
   protected readonly title = signal('ZenBlogClient');
+
+ngOnInit(): void {
+  alertify.set('notifier','position','top-right')
+}
+
 
 }
