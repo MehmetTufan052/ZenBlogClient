@@ -14,8 +14,9 @@
       <td>{{item.categoryName}}</td>
       <td>
 
-          <button class="btn btn-outline-danger" (click)="delete(item.id)">Delete</button>
-          <button class="btn btn-outline-info">Edit</button>
+          <button class="btn btn-outline-danger" (click)="delete(item.id)"><i class="fa fa-trash"></i> </button>
+
+          <button class="btn btn-outline-info ms-2" data-bs-toggle="modal" data-bs-target="#editModal" (click)="onSelected(item)"><i class="fa fa-edit"></i> </button>
 
       </td>
     </tr>
@@ -23,7 +24,7 @@
 
   </table>
 
-  <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createModal" (click)="errors.set([])">New Category</button>
+  <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createModal" (click)="errors.set([])"><i class="fa fa-plus"></i> New Category</button>
 
 
 <!-- Create Modal -->
@@ -49,6 +50,38 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" > <i class="fa fa-times"></i> Close</button>
         <button type="button" type="submit"  class="btn btn-primary"> <i class="fa fa-save"></i> Save changes</button>
+      </div>
+</form>
+      </div>
+
+    </div>
+
+  </div></div>
+
+
+  <!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="editModalLabel">Update Category</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+ <form #editForm="ngForm" (ngSubmit)="update()">
+      <div class="form-group">
+        <label>Category Name</label>
+        <input type="text" class="form-control" name="categoryName" [(ngModel)]="editCategory.categoryName" required="">
+        <div *ngIf="errors()[0]?.propertyName==='CategoryName'">
+          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" > <i class="fa fa-times"></i> Close</button>
+        <button type="button" type="submit"  class="btn btn-primary" [disabled]="editForm.invalid || !editForm.dirty"> <i class="fa fa-edit" ></i> Update changes</button>
       </div>
 </form>
       </div>

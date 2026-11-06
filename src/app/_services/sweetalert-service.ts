@@ -3,7 +3,7 @@ import Swal, { type SweetAlertResult } from 'sweetalert2';
 @Injectable({
   providedIn: 'root',
 })
-export class Sweetalert {
+export class SweetalertService {
 
 
   areYouSure() :Promise<boolean>{

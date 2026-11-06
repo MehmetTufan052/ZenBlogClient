@@ -9,13 +9,12 @@ import { Home } from './_main-components/home/home';
 import { Category } from './_admin-components/category/category';
 import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { Blog } from './_admin-components/blog/blog';
 
 @NgModule({
-  declarations: [App, AdminLayout, MainLayout, Home, Category],
-  imports: [BrowserModule, AppRoutingModule,FormsModule],
-  providers: [provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withInterceptorsFromDi())
-  ],
+  declarations: [App, AdminLayout, MainLayout, Home, Category, Blog],
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
+  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient(withInterceptorsFromDi())],
   bootstrap: [App],
 })
 export class AppModule {}

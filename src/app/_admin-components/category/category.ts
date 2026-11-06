@@ -1,4 +1,4 @@
-import { Sweetalert } from '../../_services/sweetalert';
+import { SweetalertService } from '../../_services/sweetalert-service';
 import { CategoryDto } from './../../_models/category';
 import { CategoryService } from './../../_services/category-service';
 import { Component, signal } from '@angular/core';
@@ -14,13 +14,14 @@ export class Category {
 
 
   constructor(private categoryService: CategoryService,
-              private swal:Sweetalert
+              private swal:SweetalertService
   ) {
     this.getCategories();
   }
 
   categories = signal<CategoryDto[]>([]);
   newCategory: CategoryDto=new CategoryDto();
+  editCategory:any = {};
   errors = signal<{ propertyName: string; errorMessage: string }[]>([]);
 
   getCategories() {
@@ -52,9 +53,9 @@ export class Category {
       })
   }
 
-  delete(id){
+  async delete(id){
 
-    const isConfirmed = this.swal.areYouSure();
+    const isConfirmed = await  this.swal.areYouSure();
 
     if(isConfirmed){
     this.categoryService.delete(id).subscribe({
@@ -71,5 +72,29 @@ export class Category {
     }
 
     }
+
+    update(){
+      this.categoryService.update(this.editCategory).subscribe({
+        error: result=>{
+          alertify.error("An Error Occured!");
+
+          if(result.status===400){
+            console.log(result.error)
+            this.errors=result.error.errors
+          };
+        },
+        complete: () =>{
+          alertify.success("Category Updated!")
+          setTimeout(()=>{
+            location.reload();
+          },1000)
+        }
+      })
+    }
+
+    onSelected(model: CategoryDto){
+      this.editCategory=model;
+    }
+
   }
 
