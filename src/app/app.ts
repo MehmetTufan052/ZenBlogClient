@@ -1,5 +1,4 @@
 import { Component, signal } from '@angular/core';
-import { Blog } from './_models/blog';
 declare const alertify :any;
 
 @Component({
