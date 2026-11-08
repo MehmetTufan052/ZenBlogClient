@@ -41,8 +41,8 @@
       <div class="form-group">
         <label>Category Name</label>
         <input type="text" class="form-control" name="categoryName" [(ngModel)]="newCategory.categoryName" required="">
-        <div *ngIf="errors()[0]?.propertyName==='CategoryName'">
-          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        <div *ngIf="categoryNameError() as error">
+          <span class="text-danger">{{error}}</span>
         </div>
 
       </div>
@@ -74,8 +74,8 @@
       <div class="form-group">
         <label>Category Name</label>
         <input type="text" class="form-control" name="categoryName" [(ngModel)]="editCategory.categoryName" required="">
-        <div *ngIf="errors()[0]?.propertyName==='CategoryName'">
-          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        <div *ngIf="categoryNameError() as error">
+          <span class="text-danger">{{error}}</span>
         </div>
 
       </div>

@@ -50,8 +50,8 @@
       <div class="form-group">
         <label>Blog Title</label>
         <input type="text" class="form-control" name="title" [(ngModel)]="newBlog.title" required="">
-        <div *ngIf="errors()[0]?.propertyName==='Title'">
-          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        <div *ngIf="errors[0]?.propertyName==='Title'">
+          <span class="text-danger" *ngFor="let error of errors">{{error.errorMessage}}</span>
         </div>
 
       </div>
@@ -59,8 +59,8 @@
         <div class="form-group">
         <label>Blog Cover Image</label>
         <input type="text" class="form-control" name="coverImage" [(ngModel)]="newBlog.coverImage" required="">
-        <div *ngIf="errors()[0]?.propertyName==='CoverImage'">
-          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        <div *ngIf="errors[0]?.propertyName==='CoverImage'">
+          <span class="text-danger" *ngFor="let error of errors">{{error.errorMessage}}</span>
         </div>
 
       </div>
@@ -69,16 +69,16 @@
         <div class="form-group">
         <label>Blog Image</label>
         <input type="text" class="form-control" name="blogImage" [(ngModel)]="newBlog.blogImage" required="">
-        <div *ngIf="errors()[0]?.propertyName==='BlogImage'">
-          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        <div *ngIf="errors[0]?.propertyName==='BlogImage'">
+          <span class="text-danger" *ngFor="let error of errors">{{error.errorMessage}}</span>
         </div>
       </div>
 
          <div class="form-group">
         <label>Description</label>
         <textarea type="text" class="form-control" name="description" [(ngModel)]="newBlog.description" required="" rows="4"></textarea>
-        <div *ngIf="errors()[0]?.propertyName==='Description'">
-          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        <div *ngIf="errors[0]?.propertyName==='Description'">
+          <span class="text-danger" *ngFor="let error of errors">{{error.errorMessage}}</span>
         </div>
       </div>
 
@@ -91,11 +91,11 @@
         <label>Category</label>
         <select name="CategoryId" class="form-control" [(ngModel)]="newBlog.categoryId" required="">
           <option selected disabled>Select Category</option>
-          <option *ngFor="let category of categories" value="{{category.id}}">{{category.categoryName}}</option>
+          <option *ngFor="let category of categories()" value="{{category.id}}">{{category.categoryName}}</option>
 
         </select>
-        <div *ngIf="errors()[0]?.propertyName==='CategoryId'">
-          <span class="text-danger" *ngFor="let error of errors()">{{error.errorMessage}}</span>
+        <div *ngIf="errors[0]?.propertyName==='CategoryId'">
+          <span class="text-danger" *ngFor="let error of errors">{{error.errorMessage}}</span>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 import { SweetalertService } from '../../_services/sweetalert-service';
 import { CategoryDto } from './../../_models/category';
 import { CategoryService } from './../../_services/category-service';
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 declare const alertify :any;
 
 @Component({
@@ -22,7 +22,8 @@ export class Category {
   categories = signal<CategoryDto[]>([]);
   newCategory: CategoryDto=new CategoryDto();
   editCategory:any = {};
-  errors = signal<{ propertyName: string; errorMessage: string }[]>([]);
+  errors = signal<{ CategoryName?: string }[]>([]);
+  categoryNameError = computed(() => this.errors().find(error => error.CategoryName)?.CategoryName);
 
   getCategories() {
     this.categoryService.getCategories().subscribe({
@@ -40,7 +41,7 @@ export class Category {
 
           if(result.status===400){
             console.log(result.error)
-            this.errors.set(result.error.errors);
+            this.errors.set(result.error.errors ?? []);
           }
         },
         complete: () =>{
@@ -80,7 +81,7 @@ export class Category {
 
           if(result.status===400){
             console.log(result.error)
-            this.errors=result.error.errors
+            this.errors.set(result.error.errors ?? []);
           };
         },
         complete: () =>{
@@ -93,6 +94,7 @@ export class Category {
     }
 
     onSelected(model: CategoryDto){
+      this.errors.set([]);
       this.editCategory=model;
     }
 

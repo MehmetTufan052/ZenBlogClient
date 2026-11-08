@@ -1,6 +1,5 @@
-import { Category } from './../category/category';
 import { CategoryService } from './../../_services/category-service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { BlogService } from '../../_services/blog-service';
 import { SweetalertService } from '../../_services/sweetalert-service';
 import { BlogDto } from '../../_models/blog';
@@ -19,7 +18,7 @@ export class Blog implements OnInit {
   ){}
 
   blogs:BlogDto[];
-  categories:CategoryDto[];
+  categories = signal<CategoryDto[]>([]);
   newBlog: BlogDto= new BlogDto();
   errors:any= [];
   ngOnInit(): void{
@@ -47,7 +46,7 @@ export class Blog implements OnInit {
 
   getCategories(){
     this.categoryService.getCategories().subscribe({
-      next:result=> this.categories=result.data
+      next: result => this.categories.set(result.data)
     })
   }
 }
