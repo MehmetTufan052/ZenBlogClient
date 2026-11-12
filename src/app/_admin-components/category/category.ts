@@ -1,7 +1,8 @@
 import { SweetalertService } from '../../_services/sweetalert-service';
 import { CategoryDto } from './../../_models/category';
 import { CategoryService } from './../../_services/category-service';
-import { Component, computed, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, signal } from '@angular/core';
 declare const alertify :any;
 
 @Component({
@@ -23,7 +24,6 @@ export class Category {
   newCategory: CategoryDto=new CategoryDto();
   editCategory:any = {};
   errors = signal<{ CategoryName?: string }[]>([]);
-  categoryNameError = computed(() => this.errors().find(error => error.CategoryName)?.CategoryName);
 
   getCategories() {
     this.categoryService.getCategories().subscribe({
@@ -33,17 +33,11 @@ export class Category {
   }
 
   createCategory(){
+      this.errors.set([]);
       this.categoryService.create(this.newCategory).subscribe({
         next: result =>
   this.categories.update(items => [...items, result.data]),
-        error:result =>{
-          alertify.error("An Error Occured!")
-
-          if(result.status===400){
-            console.log(result.error)
-            this.errors.set(result.error.errors ?? []);
-          }
-        },
+        error: result => this.handleSaveError(result),
         complete: () =>{
           alertify.success("Category Created!");
           setTimeout(()=>{
@@ -75,15 +69,9 @@ export class Category {
     }
 
     update(){
+      this.errors.set([]);
       this.categoryService.update(this.editCategory).subscribe({
-        error: result=>{
-          alertify.error("An Error Occured!");
-
-          if(result.status===400){
-            console.log(result.error)
-            this.errors.set(result.error.errors ?? []);
-          };
-        },
+        error: result => this.handleSaveError(result),
         complete: () =>{
           alertify.success("Category Updated!")
           setTimeout(()=>{
@@ -96,6 +84,17 @@ export class Category {
     onSelected(model: CategoryDto){
       this.errors.set([]);
       this.editCategory=model;
+    }
+
+    private handleSaveError(result: HttpErrorResponse) {
+      if (result.status === 400 && Array.isArray(result.error?.errors)) {
+        this.errors.set(result.error.errors);
+        if (this.errors().some(error => error.CategoryName)) {
+          return;
+        }
+      }
+
+      alertify.error("An Error Occured!");
     }
 
   }

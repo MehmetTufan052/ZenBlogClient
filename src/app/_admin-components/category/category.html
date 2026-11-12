@@ -37,23 +37,23 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
- <form #createForm="ngForm" (ngSubmit)="createCategory(); createForm.resetForm()">
-      <div class="form-group">
-        <label>Category Name</label>
-        <input type="text" class="form-control" name="categoryName" [(ngModel)]="newCategory.categoryName" required="">
-        <div *ngIf="categoryNameError() as error">
-          <span class="text-danger">{{error}}</span>
-        </div>
+        <form (ngSubmit)="createCategory()">
+          <div class="form-group">
+            <label>Category Name</label>
+            <input type="text" class="form-control" name="categoryName" [(ngModel)]="newCategory.categoryName" required>
+            <ng-container *ngFor="let error of errors()">
+              <div *ngIf="error.CategoryName" class="text-danger" role="alert">
+                {{error.CategoryName}}
+              </div>
+            </ng-container>
+          </div>
 
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary"> <i class="fa fa-times"></i> Close</button>
+            <button type="submit" class="btn btn-primary"> <i class="fa fa-save"></i> Save changes</button>
+          </div>
+        </form>
       </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" > <i class="fa fa-times"></i> Close</button>
-        <button type="button" type="submit"  class="btn btn-primary"> <i class="fa fa-save"></i> Save changes</button>
-      </div>
-</form>
-      </div>
-
     </div>
 
   </div>
@@ -74,15 +74,17 @@
       <div class="form-group">
         <label>Category Name</label>
         <input type="text" class="form-control" name="categoryName" [(ngModel)]="editCategory.categoryName" required="">
-        <div *ngIf="categoryNameError() as error">
-          <span class="text-danger">{{error}}</span>
-        </div>
+        <ng-container *ngFor="let error of errors()">
+          <div *ngIf="error.CategoryName" class="text-danger" role="alert">
+            {{error.CategoryName}}
+          </div>
+        </ng-container>
 
       </div>
 
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" > <i class="fa fa-times"></i> Close</button>
-        <button type="button" type="submit"  class="btn btn-primary" [disabled]="editForm.invalid || !editForm.dirty"> <i class="fa fa-edit" ></i> Update changes</button>
+        <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || !editForm.dirty"> <i class="fa fa-edit" ></i> Update changes</button>
       </div>
 </form>
       </div>

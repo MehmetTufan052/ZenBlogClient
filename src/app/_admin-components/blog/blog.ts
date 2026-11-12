@@ -20,7 +20,8 @@ export class Blog implements OnInit {
   blogs:BlogDto[];
   categories = signal<CategoryDto[]>([]);
   newBlog: BlogDto= new BlogDto();
-  errors:any= [];
+  editBlog:any= {};
+  errors = signal<Partial<Record<'Title' | 'CoverImage' | 'BlogImage' | 'Description' | 'UserId' | 'CategoryId', string>>[]>([]);
   ngOnInit(): void{
     this.getBlogs();
     this.getCategories();
@@ -34,13 +35,23 @@ export class Blog implements OnInit {
   }
 
   create(){
+    this.errors.set([]);
     this.blogService.create(this.newBlog).subscribe({
        next: result => this.blogs.push(result.data),
-       error: result=> {
-        alertify.error("An Error Occured!"),
-        console.log(result.error);
+       error: result => {
+        if (result.status === 400 && Array.isArray(result.error?.errors) && result.error.errors.length > 0) {
+          this.errors.set(result.error.errors);
+          return;
+        }
+
+        alertify.error("An Error Occured!");
        },
-       complete: ()=> alertify.success("Blog Created!")
+       complete: ()=> {alertify.success("Blog Created!");
+       setTimeout(()=>{
+            location.reload();
+          },1000)
+        }
+
     })
   }
 
@@ -49,4 +60,42 @@ export class Blog implements OnInit {
       next: result => this.categories.set(result.data)
     })
   }
+
+  onSelected(blog){
+this.editBlog=blog;
+  }
+
+update(){
+  this.blogService.update(this.editBlog).subscribe({
+    error: result=>{alertify.error("An Error Occured!");
+      this.errors=result.error.errors
+    },
+    complete: () => {alertify.success("Blog Updated!");
+
+      setTimeout(()=>{
+            location.reload();
+          },1000);
+
+
+    }
+  })
+}
+
+async delete(id){
+
+  const isConfirmed = await this.swal.areYouSure();
+
+  if(isConfirmed){
+  this.blogService.delete(id).subscribe({
+  error: result => alertify.error("An Error Occured!"),
+  complete: ()=>{alertify.success("Blog Deleted!");
+    this.getBlogs();
+  }
+  })
+
+}
+else{
+ console.log("Delete Reverted!")
+}
+}
 }
