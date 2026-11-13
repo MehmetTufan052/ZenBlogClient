@@ -10,9 +10,10 @@ import { Category } from './_admin-components/category/category';
 import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Blog } from './_admin-components/blog/blog';
+import { Login } from './_main-components/login/login';
 
 @NgModule({
-  declarations: [App, AdminLayout, MainLayout, Home, Category, Blog],
+  declarations: [App, AdminLayout, MainLayout, Home, Category, Blog, Login],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient(withInterceptorsFromDi())],
   bootstrap: [App],
