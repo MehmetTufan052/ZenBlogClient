@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, model } from '@angular/core';
+import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
 
 @Injectable({
@@ -7,7 +8,7 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 })
 export class AuthService {
   constructor(private http: HttpClient,
-
+              private router:Router
   ){}
 
     baseUrl="https://localhost:7000/api/users/login"
@@ -18,10 +19,20 @@ export class AuthService {
       return this.http.post<any>(this.baseUrl,model)
     }
 
+    logout(){
+      localStorage.removeItem("token");
+      this.router.navigate([""]);
+    }
+
     decodeToken(){
       let token= localStorage.getItem("token");
       this.decodedToken=this.jwtHelper.decodeToken(token);
       return this.decodedToken;
+    }
+
+    loggedIn(){
+      const token= localStorage.getItem("token");
+      return !this.jwtHelper.isTokenExpired(token);
     }
 
 }

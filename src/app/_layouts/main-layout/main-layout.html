@@ -5,6 +5,10 @@
         <h1 class="sitename">ZenBlog</h1>
       </a>
 
+      <div class="d-flex ps-2" *ngIf="loggedIn()">
+        <strong>{{getFullName()}}</strong>
+      </div>
+
       <nav id="navmenu" class="navmenu col-12 col-xl-auto order-3 order-xl-0 d-xl-block" [class.d-none]="!mobileMenuOpen">
         <ul>
           <li><a routerLink="" routerLinkActive="active" (click)="mobileMenuOpen = false">Home</a></li>

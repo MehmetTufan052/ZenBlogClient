@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../../_services/auth-service';
 import { LoginDto } from '../../_models/loginDto';
+import { Router } from '@angular/router';
 declare const alertify:any;
 @Component({
   selector: 'app-login',
@@ -9,7 +10,9 @@ declare const alertify:any;
   styleUrl: './login.css',
 })
 export class Login {
-  constructor(private authService:AuthService){}
+  constructor(private authService:AuthService,
+              private router:Router
+  ){}
 
   loginDto: LoginDto=new LoginDto()
   token: any;
@@ -19,7 +22,8 @@ export class Login {
    this.authService.login(this.loginDto).subscribe({
     next: result=> {this.token= result.data.token;
       localStorage.setItem("token",result.data.token);
-        alertify.success("Login Successful!")
+        alertify.success("Login Successful!");
+        this.router.navigate(["/admin"])
     },
     error: result => {
       console.log(result.error.errors);

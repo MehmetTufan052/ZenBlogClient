@@ -1,11 +1,17 @@
-html,
-body {
-  height: 100%;
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  padding: 2rem 1rem;
 }
 
 .form-signin {
-  max-width: 330px;
-  padding: 1rem;
+  max-width: 360px;
+}
+
+.form-signin .alert {
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
 }
 
 .form-signin .form-floating:focus-within {
