@@ -1,4 +1,7 @@
-import {  AfterViewInit, Component, OnInit } from '@angular/core';
+import {
+  afterNextRender, AfterViewInit, Component, DestroyRef, ElementRef, inject, Injector, OnInit,
+  signal, ViewChild
+} from '@angular/core';
 import Swiper from 'swiper';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import AOS from 'aos';
@@ -16,9 +19,12 @@ import { CategoryDto } from '../../_models/category';
   styleUrl: './home.css'
 })
 export class Home implements OnInit, AfterViewInit  {
-  swiper: any;
+  @ViewChild('blogSlider') private blogSlider!: ElementRef<HTMLElement>;
+  private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
+  private swiper?: Swiper;
   isMobileMenuOpen = false;
-  latestBlogs: BlogDto[];
+  readonly latestBlogs = signal<BlogDto[]>([]);
   categoriesWithBlogs: CategoryDto[];
 
   constructor(private blogService: BlogService,
@@ -42,27 +48,7 @@ ngOnInit() {
       mirror: false
     });
 
-    // Initialize Swiper
-    this.swiper = new Swiper('.init-swiper', {
-      modules: [Navigation, Pagination, Autoplay],
-      loop: true,
-      speed: 600,
-      autoplay: {
-        delay: 5000,
-        disableOnInteraction: false
-      },
-      slidesPerView: 'auto',
-      centeredSlides: true,
-      pagination: {
-        el: '.swiper-pagination',
-        type: 'bullets',
-        clickable: true
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev'
-      }
-    });
+    this.destroyRef.onDestroy(() => this.swiper?.destroy());
 
     // Handle scroll top button
     window.addEventListener('scroll', () => {
@@ -102,8 +88,41 @@ ngOnInit() {
 
   getLatest5Blogs(){
     this.blogService.getLatest5Blogs().subscribe({
-      next: result => this.latestBlogs= result.data
+      next: result => {
+        if (this.destroyRef.destroyed) return;
+
+        this.latestBlogs.set(result.data);
+        afterNextRender(() => this.initializeSlider(), { injector: this.injector });
+      }
     })
+  }
+
+  private initializeSlider() {
+    this.swiper?.destroy();
+    this.swiper = undefined;
+    const slideCount = this.latestBlogs().length;
+    if (!slideCount) return;
+
+    const hasMultipleSlides = slideCount > 1;
+    this.swiper = new Swiper(this.blogSlider.nativeElement, {
+      modules: [Navigation, Pagination, Autoplay],
+      loop: hasMultipleSlides,
+      speed: 600,
+      autoplay: hasMultipleSlides ? {
+        delay: 5000,
+        disableOnInteraction: false
+      } : false,
+      slidesPerView: 1,
+      pagination: {
+        el: '.swiper-pagination',
+        type: 'bullets',
+        clickable: true
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+      }
+    });
   }
 
   getCategoriesWithBlogs(){

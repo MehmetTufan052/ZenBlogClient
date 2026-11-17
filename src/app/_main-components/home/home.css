@@ -1,0 +1,44 @@
+.culture-category .section-title {
+  margin-bottom: 32px;
+}
+
+.category-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.category-cover {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #f2f2f2;
+}
+
+.category-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-cover-small {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+}
+
+.category-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.category-feature h3 a {
+  color: var(--heading-color);
+}
+
+@media (max-width: 767px) {
+  .category-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
