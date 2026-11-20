@@ -11,9 +11,21 @@ import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@an
 import { FormsModule } from '@angular/forms';
 import { Blog } from './_admin-components/blog/blog';
 import { Login } from './_main-components/login/login';
+import { Blogdetails } from './_main-components/blogdetails/blogdetails';
+import { CommentForm } from './_main-components/comment-form/comment-form';
 
 @NgModule({
-  declarations: [App, AdminLayout, MainLayout, Home, Category, Blog, Login],
+  declarations: [
+    App,
+    AdminLayout,
+    MainLayout,
+    Home,
+    Category,
+    Blog,
+    Login,
+    Blogdetails,
+    CommentForm,
+  ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient(withInterceptorsFromDi())],
   bootstrap: [App],
