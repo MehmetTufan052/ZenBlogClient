@@ -22,4 +22,16 @@ export class CommentService {
    create(commentDto:CommentDto){
       return this.http.post<Result<CommentDto>>(this.baseUrl,commentDto);
     }
+
+    update(model:CommentDto){
+        return this.http.put(this.baseUrl,model)
+      }
+
+      delete(id:string){
+        return this.http.delete(this.baseUrl+id)
+      }
+
+      getBlogById(id:string){
+        return this.http.get<Result<CommentDto>>(this.baseUrl+id);
+      }
 }

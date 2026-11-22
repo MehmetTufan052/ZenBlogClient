@@ -13,6 +13,7 @@ import { Blog } from './_admin-components/blog/blog';
 import { Login } from './_main-components/login/login';
 import { Blogdetails } from './_main-components/blogdetails/blogdetails';
 import { CommentForm } from './_main-components/comment-form/comment-form';
+import { ContactMain } from './_main-components/contact-main/contact-main';
 
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ import { CommentForm } from './_main-components/comment-form/comment-form';
     Login,
     Blogdetails,
     CommentForm,
+    ContactMain,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient(withInterceptorsFromDi())],

@@ -22,7 +22,11 @@ export class CommentForm {
     this.newComment.blogId=this.route.snapshot.params["id"];
     this.commentService.create(this.newComment).subscribe({
       error: result=> alertify.error("Comment Post Failed!"),
-      complete: ()=> alertify.success("Comment Posted!")
+      complete: ()=> {
+        alertify.success("Comment Posted!");
+        location.reload();
+
+      }
     })
   }
 
