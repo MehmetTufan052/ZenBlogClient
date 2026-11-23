@@ -9,6 +9,7 @@ import { Login } from './_main-components/login/login';
 import { AuthGuard } from './_guards/auth-guard';
 import { Blogdetails } from './_main-components/blogdetails/blogdetails';
 import { ContactMain } from './_main-components/contact-main/contact-main';
+import { Comment } from './_admin-components/comment/comment';
 
 const routes: Routes = [
 
@@ -35,6 +36,9 @@ const routes: Routes = [
       canActivate:[AuthGuard]},
       {path:'blog',
         component:Blog,
+        canActivate:[AuthGuard]},
+         {path:'comment',
+        component:Comment,
         canActivate:[AuthGuard]}
 
     ]

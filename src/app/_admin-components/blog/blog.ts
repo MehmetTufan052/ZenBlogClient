@@ -4,6 +4,7 @@ import { BlogService } from '../../_services/blog-service';
 import { SweetalertService } from '../../_services/sweetalert-service';
 import { BlogDto } from '../../_models/blog';
 import { CategoryDto } from '../../_models/category';
+import { AuthService } from '../../_services/auth-service';
 declare const alertify:any;
 @Component({
   selector: 'app-blog',
@@ -14,7 +15,8 @@ declare const alertify:any;
 export class Blog implements OnInit {
   constructor(private blogService: BlogService,
               private swal: SweetalertService,
-              private categoryService: CategoryService
+              private categoryService: CategoryService,
+              private authService: AuthService
   ){}
 
   blogs:BlogDto[];
@@ -36,6 +38,9 @@ export class Blog implements OnInit {
 
   create(){
     this.errors.set([]);
+    let decodedToken=this.authService.decodeToken();
+    this.newBlog.userId= decodedToken.sub;
+
     this.blogService.create(this.newBlog).subscribe({
        next: result => this.blogs.push(result.data),
        error: result => {
@@ -66,9 +71,11 @@ this.editBlog=blog;
   }
 
 update(){
+   let decodedToken=this.authService.decodeToken();
+    this.editBlog.userId= decodedToken.sub;
   this.blogService.update(this.editBlog).subscribe({
     error: result=>{alertify.error("An Error Occured!");
-      this.errors=result.error.errors
+      this.errors.set(result.error.errors)
     },
     complete: () => {alertify.success("Blog Updated!");
 
