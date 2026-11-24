@@ -38,8 +38,7 @@ export class Blog implements OnInit {
 
   create(){
     this.errors.set([]);
-    let decodedToken=this.authService.decodeToken();
-    this.newBlog.userId= decodedToken.sub;
+    this.newBlog.userId= this.authService.getUserId();
 
     this.blogService.create(this.newBlog).subscribe({
        next: result => this.blogs.push(result.data),
@@ -71,8 +70,7 @@ this.editBlog=blog;
   }
 
 update(){
-   let decodedToken=this.authService.decodeToken();
-    this.editBlog.userId= decodedToken.sub;
+    this.editBlog.userId= this.authService.getUserId();
   this.blogService.update(this.editBlog).subscribe({
     error: result=>{alertify.error("An Error Occured!");
       this.errors.set(result.error.errors)

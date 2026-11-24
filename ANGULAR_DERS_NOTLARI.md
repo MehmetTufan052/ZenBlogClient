@@ -172,3 +172,81 @@ getLatestBlogs() {
 - Değer `.set()` ile atanır, şablonda `isim()` ile okunur.
 - Tek nesne için başlangıç değeri `undefined` verilir ve şablonda `@if (x(); as x)` kullanılır.
 - Liste için başlangıç değeri `[]` verilir ve doğrudan `@for (item of x(); ...)` kullanılır.
+
+## Contact Info: Kursun Hata Gösterme Yöntemini Signal ile Kullanmak
+
+### Karşılaşılan durum
+
+`contact-info.html` içindeki formda derleme hataları alınıyordu, fakat kursta aynı kod hatasız çalışıyordu. Sebepler:
+
+1. **`errors` tipi Blog bileşeninden kopyalanmıştı.** Tip yalnızca `'Title' | 'CoverImage' | 'BlogImage' | ...` anahtarlarına izin veriyordu. Şablondaki `error.address` ve `error.CategoryName` bu tipte olmadığı için TypeScript "property does not exist" hatası verdi.
+2. **`contactInfos()` signal gibi çağrılıyordu**, fakat TS tarafında normal bir diziydi (`contactInfoDto[]`). Normal dizi fonksiyon gibi çağrılamaz.
+3. **`onSelected(item)` metodu component'te yoktu.**
+4. Kopyala-yapıştırdan kalanlar: aynı `Address` input'u iki kez yazılmıştı, Edit formu hâlâ `categoryName` kullanıyordu.
+
+### Kurs neden hata almıyor?
+
+Kursta `errors` tipsiz, normal bir dizidir (zone.js olan eski Angular). Şablonda hatalar `keyvalue` pipe ile okunur:
+
+```html
+<div *ngFor="let entry of (errorObj | keyvalue)">
+  <div *ngIf="entry.key === 'Address'">...</div>
+</div>
+```
+
+`keyvalue` pipe bir nesneyi `{ key, value }` çiftlerinden oluşan listeye çevirir. Kod `errorObj.Address` diye bir alana doğrudan erişmediği, sadece `entry.key` ile karşılaştırma yaptığı için TypeScript "böyle bir alan yok" hatası veremez.
+
+### Neden kurstaki gibi normal dizi kullanmadık?
+
+Bu proje zoneless çalışıyor (bkz. ilk bölüm). Normal dizi kullanılırsa HTTP cevabından sonra ekran güncellenmez, veriler geç gelir ya da hiç gelmez. Bu yüzden kursun **şablon mantığını** aldık, ama verileri **signal** içinde tuttuk.
+
+### Yapılan değişiklikler (`contact-info.ts`)
+
+| Kod | Amacı |
+| --- | --- |
+| `contactInfos = signal<contactInfoDto[]>([])` | Liste signal oldu. Veri gelince ekran hemen güncellenir. Şablondaki `contactInfos()` artık doğru. |
+| `this.contactInfos.set(result.data)` | `getAll` cevabını signal'e yazar. |
+| `this.contactInfos.update(list => [...list, result.data])` | Yeni kaydı listeye ekler. `push` kullanılmaz: `push` dizinin içini değiştirir ama signal'in değeri hâlâ aynı dizi olduğu için Angular değişikliği fark etmez. `update` ile **yeni bir dizi** oluşturulur ve signal tetiklenir. |
+| `errors = signal<Record<string, string>[]>([])` | Blog'a özel tip kaldırıldı. Artık her biri "alan adı → hata mesajı" olan nesnelerin listesi. Herhangi bir alan adı (`Address`, `Email`...) kabul edilir. |
+| `onSelected(model)` | Edit butonuna basınca seçilen kaydı `editContactInfo`'ya kopyalar ve eski hataları temizler. |
+| `{ ...model }` | Kaydın **kopyası** alınır. Kopya alınmasaydı edit formunda yazılan her harf, kaydetmeden tablodaki satırı da değiştirirdi. |
+| `location.reload()` kaldırıldı | Signal sayesinde ekran zaten güncelleniyor. Update ve delete sonrası `getcontactInfos()` ile liste yeniden çekiliyor, sayfayı yenilemeye gerek yok. |
+
+### Yapılan değişiklikler (`contact-info.html`)
+
+Kursun kodu, signal'e uyarlanarak kullanıldı:
+
+```html
+<form #createForm="ngForm" (ngSubmit)="create(); createForm.resetForm()">
+  <input name="address" [(ngModel)]="newContactInfo.address" required>
+  <div *ngIf="errors().length > 0">
+    <div *ngFor="let errorObj of errors()">
+      <div *ngFor="let entry of (errorObj | keyvalue)">
+        <div *ngIf="entry.key === 'Address'">
+          <span class="text-danger">{{entry.value}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+```
+
+| Kod | Amacı |
+| --- | --- |
+| `#createForm="ngForm"` | Forma bir isim verir. Böylece şablonda form nesnesine (`createForm`) erişilebilir. |
+| `create(); createForm.resetForm()` | Önce kaydı gönderir, sonra formdaki alanları temizler. |
+| `errors()` (kurstaki `errors` yerine) | Kursla tek fark budur. Signal'in değeri parantezle okunur. |
+| `errorObj \| keyvalue` | Hata nesnesini `{ key, value }` listesine çevirir. |
+| `entry.key === 'Address'` | Sadece bu input'a ait hatayı gösterir. Backend (C#) alan adlarını büyük harfle döndürdüğü için `'Address'` yazılır, `'address'` değil. |
+| `name="address"`, `name="email"`... | `ngModel` kullanan her input'un formda **benzersiz** bir `name` değeri olmalıdır. Aynı name iki kez kullanılırsa iki input birbirini ezer. |
+| Email, Phone, MapUrl alanları | İkinci Address input'unun yerine DTO'daki diğer alanlar eklendi. |
+| Edit formu | `categoryName` yerine contact info alanları kullanıldı. |
+| `data-bs-dismiss="modal"` | Close butonlarının modalı gerçekten kapatmasını sağlar. |
+
+> **Not:** `createForm.resetForm()`, `create()` hemen ardından çalışır. Backend validation hatası dönerse hata mesajları görünür, fakat formdaki yazılar silinmiş olur. Bu kursun davranışıdır.
+
+### Özet kural
+
+- Kurstan kod alırken: **şablon mantığı aynı kalır, veri tutan alanlar signal olur.** Kursta `x` yazan yerde, x signal ise `x()` yazılır.
+- Signal içindeki diziye eleman eklemek için `push` değil, `update(list => [...list, yeni])` kullanılır.
+- Bir bileşenden kopyalanan tipler (`errors` gibi) yeni bileşenin alanlarına göre düzeltilmelidir.
