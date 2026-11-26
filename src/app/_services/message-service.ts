@@ -15,8 +15,18 @@ export class MessageService {
   baseUrl="https://localhost:7000/api/messages/";
 
 
-  getAll(){
+
+      getAll(){
         return this.http.get<Result<messageDto[]>>(this.baseUrl);
+      }
+
+
+      getReadMessages(){
+        return this.http.get<Result<messageDto[]>>(this.baseUrl+"read");
+      }
+
+      getUnreadMessages(){
+        return this.http.get<Result<messageDto[]>>(this.baseUrl+"unread");
       }
 
       create(model:messageDto){

@@ -7,7 +7,12 @@ import { AdminLayout } from './_layouts/admin-layout/admin-layout';
 import { MainLayout } from './_layouts/main-layout/main-layout';
 import { Home } from './_main-components/home/home';
 import { Category } from './_admin-components/category/category';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptors,
+  withInterceptorsFromDi,
+} from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Blog } from './_admin-components/blog/blog';
 import { Login } from './_main-components/login/login';
@@ -18,6 +23,7 @@ import { Comment } from './_admin-components/comment/comment';
 import { ContactInfo } from './_admin-components/contact-info/contact-info';
 import { AuthGuard } from './_guards/auth-guard';
 import { TokenInterceptor } from './_interceptors/token-interceptor';
+import { Message } from './_admin-components/message/message';
 
 @NgModule({
   declarations: [
@@ -33,11 +39,14 @@ import { TokenInterceptor } from './_interceptors/token-interceptor';
     ContactMain,
     Comment,
     ContactInfo,
+    Message,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
-  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient(withInterceptorsFromDi()),
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withInterceptorsFromDi()),
     AuthGuard,
-    {provide: HTTP_INTERCEPTORS,useClass: TokenInterceptor,multi: true}
+    { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true },
   ],
   bootstrap: [App],
 })
