@@ -12,6 +12,9 @@ import { ContactMain } from './_main-components/contact-main/contact-main';
 import { Comment } from './_admin-components/comment/comment';
 import { ContactInfo } from './_admin-components/contact-info/contact-info';
 import { Message } from './_admin-components/message/message';
+import { Social } from './_admin-components/social/social';
+import { About } from './_main-components/about/about';
+import { AboutAdmin } from './_admin-components/about-admin/about-admin';
 
 const routes: Routes = [
 
@@ -22,7 +25,8 @@ const routes: Routes = [
       {path:'',component:Home},
       {path:'login',component:Login},
       {path:'blogdetails/:id',component:Blogdetails},
-      {path:'contact',component:ContactMain}
+      {path:'contact',component:ContactMain},
+      {path:'about',component:About}
     ]
   },
 
@@ -47,6 +51,12 @@ const routes: Routes = [
         canActivate:[AuthGuard]},
          {path:'message',
         component:Message,
+        canActivate:[AuthGuard]},
+         {path:'social',
+        component:Social,
+        canActivate:[AuthGuard]},
+         {path:'about',
+        component:AboutAdmin,
         canActivate:[AuthGuard]}
 
     ]

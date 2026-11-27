@@ -24,6 +24,10 @@ import { ContactInfo } from './_admin-components/contact-info/contact-info';
 import { AuthGuard } from './_guards/auth-guard';
 import { TokenInterceptor } from './_interceptors/token-interceptor';
 import { Message } from './_admin-components/message/message';
+import { Social } from './_admin-components/social/social';
+import { SendMessage } from './_main-components/send-message/send-message';
+import { About } from './_main-components/about/about';
+import { AboutAdmin } from './_admin-components/about-admin/about-admin';
 
 @NgModule({
   declarations: [
@@ -40,6 +44,10 @@ import { Message } from './_admin-components/message/message';
     Comment,
     ContactInfo,
     Message,
+    Social,
+    SendMessage,
+    About,
+    AboutAdmin,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [
