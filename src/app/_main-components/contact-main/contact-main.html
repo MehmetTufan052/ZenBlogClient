@@ -17,7 +17,7 @@
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         @for (item of contactInfos(); track $index) {
         <div class="mb-4" data-aos="fade-up" data-aos-delay="200">
-         <iframe [src]="safeMapUrl(item.mapUrl)" width="1200" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+         <iframe [src]="safeMapUrl(item.mapUrl)" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div><!-- End Google Maps -->
           }
         <div class="row gy-4">
@@ -49,7 +49,7 @@
 
           </div>
           }
-         <send-message></send-message>
+         <send-message class="col-lg-8"></send-message>
         <!-- End Contact Form -->
 
         </div>
