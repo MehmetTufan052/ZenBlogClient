@@ -24,7 +24,7 @@
     </section><!-- /Slider Section -->
 
 
-@for (item of categoriesWithBlogs; track $index) {
+@for (item of categoriesWithBlogs(); track $index) {
   @if (item.blogs?.length) {
     <section [id]="'category-' + item.id" class="culture-category section">
       <div class="container section-title" data-aos="fade-up">

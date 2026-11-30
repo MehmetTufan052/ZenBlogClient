@@ -1,0 +1,9 @@
+.team .team-member .pic {
+  height: 150px;
+}
+
+.team .team-member .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -17,6 +17,7 @@ export class Login {
   loginDto: LoginDto=new LoginDto()
   token: any;
   decodedToken:any;
+  showPassword=false;
 
   login(){
    this.authService.login(this.loginDto).subscribe({

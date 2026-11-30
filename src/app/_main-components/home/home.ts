@@ -25,7 +25,7 @@ export class Home implements OnInit, AfterViewInit  {
   private swiper?: Swiper;
   isMobileMenuOpen = false;
   readonly latestBlogs = signal<BlogDto[]>([]);
-  categoriesWithBlogs: CategoryDto[];
+  readonly categoriesWithBlogs = signal<CategoryDto[]>([]);
 
   constructor(private blogService: BlogService,
               private categoryService: CategoryService
@@ -127,7 +127,10 @@ ngOnInit() {
 
   getCategoriesWithBlogs(){
     this.categoryService.getCategories().subscribe({
-      next: result => this.categoriesWithBlogs = result.data
+      next: result => {
+        this.categoriesWithBlogs.set(result.data);
+        afterNextRender(() => AOS.refreshHard(), { injector: this.injector });
+      }
     })
   }
 
