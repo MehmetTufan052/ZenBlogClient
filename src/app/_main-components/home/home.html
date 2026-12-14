@@ -36,47 +36,23 @@
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         <div class="row g-4">
-          @if (item.blogs[0]; as blog) {
-            <div class="col-12" [class.col-lg-8]="item.blogs.length > 1">
-              <article class="category-feature">
+          @for (blog of item.blogs; track $index) {
+            <div class="col-12 col-md-6" [class.col-lg]="item.blogs.length <= 3" [class.col-lg-4]="item.blogs.length > 3">
+              <article class="post-list border-bottom pb-3">
                 <a class="category-cover" [routerLink]="['/blogdetails/', blog.id]">
-                  <img [src]="blog.coverImage" [alt]="blog.title">
+                  <img [src]="blog.coverImage" [alt]="blog.title" loading="lazy">
                 </a>
-                <div class="category-copy">
-                  <div class="post-meta">
-                    <span>{{item.categoryName}}</span>
-                    <span class="mx-1">•</span>
-                    <span>{{blog.createdAt | date}}</span>
-                  </div>
-                  <h3><a [routerLink]="['/blogdetails/', blog.id]">{{blog.title}}</a></h3>
-                  <p>{{blog.description | slice:0:200}}</p>
-                  @if (blog.user; as author) {
-                    <span class="author">{{author.firstName}} {{author.lastName}}</span>
-                  }
+                <div class="post-meta">
+                  <span>{{item.categoryName}}</span>
+                  <span class="mx-1">•</span>
+                  <span>{{blog.createdAt | date}}</span>
                 </div>
+                <h2 class="mb-2"><a [routerLink]="['/blogdetails/', blog.id]">{{blog.title}}</a></h2>
+                <p class="mb-2">{{blog.description | slice:0:100}}</p>
+                @if (blog.user; as author) {
+                  <span class="author">{{author.firstName}} {{author.lastName}}</span>
+                }
               </article>
-            </div>
-          }
-
-          @if (item.blogs.length > 1) {
-            <div class="col-12 col-lg-4">
-              @for (blog of item.blogs | slice:1; track $index) {
-                <article class="post-list border-bottom pb-3">
-                  <a class="category-cover category-cover-small" [routerLink]="['/blogdetails/', blog.id]">
-                    <img [src]="blog.coverImage" [alt]="blog.title" loading="lazy">
-                  </a>
-                  <div class="post-meta">
-                    <span>{{item.categoryName}}</span>
-                    <span class="mx-1">•</span>
-                    <span>{{blog.createdAt | date}}</span>
-                  </div>
-                  <h2 class="mb-2"><a [routerLink]="['/blogdetails/', blog.id]">{{blog.title}}</a></h2>
-                  @if (blog.user; as author) {
-                    <span class="author">{{author.firstName}} {{author.lastName}}</span>
-                  }
-                  <p class="mt-2 mb-0">{{blog.description | slice:0:100}}</p>
-                </article>
-              }
             </div>
           }
         </div>

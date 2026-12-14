@@ -17,8 +17,9 @@ export class Message implements OnInit{
 
 
   messages = signal<messageDto[]>([]);
+    readMessages = signal<messageDto[]>([]);
+  activeTab = signal<'unread' | 'read'>('unread');
   unreadMessages = signal<messageDto[]>([]);
-readMessages = signal<messageDto[]>([]);
   newMessage: messageDto= new messageDto();
   editMessage: messageDto= new messageDto();
   errors = signal<Record<string, string>[]>([]);
@@ -113,6 +114,8 @@ async delete(id){
   error: result => alertify.error("An Error Occured!"),
   complete: ()=>{alertify.success("Message Deleted!");
     this.getmessages();
+    this.getUnReadMessages();
+    this.getReadMessages();
   }
   })
 

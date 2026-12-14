@@ -4,15 +4,16 @@
 
 .category-feature {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
 
 .category-cover {
   display: block;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
   background: #f2f2f2;
 }
 
@@ -37,8 +38,6 @@
   color: var(--heading-color);
 }
 
-@media (max-width: 767px) {
-  .category-feature {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.category-feature .category-cover {
+  aspect-ratio: 16 / 9;
 }

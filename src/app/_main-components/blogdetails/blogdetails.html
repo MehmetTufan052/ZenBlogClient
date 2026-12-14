@@ -20,7 +20,7 @@
                   <ul>
                     <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a href="blog-details.html">{{blog.user?.firstName}} {{blog.user?.lastName}}</a></li>
                     <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a href="blog-details.html"><time datetime="2020-01-01">{{blog.createdAt | date}}</time></a></li>
-                    <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="blog-details.html">2 Comments</a></li>
+                    <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="#blog-comments">{{blog.comments?.length || 0}} Comments</a></li>
                   </ul>
                 </div><!-- End meta top -->
 
@@ -56,12 +56,12 @@
 
             <div class="container">
 
-              <h4 class="comments-count">8 Comments</h4>
+              <h4 class="comments-count">{{blog.comments?.length || 0}} Comments</h4>
 
               @for (item of blog.comments; track $index) {
-              <div id="comment-1" class="comment">
+              <div class="comment">
                 <div class="d-flex">
-                  <div class="comment-img"><img src="assets/img/blog/comments-1.jpg" alt=""></div>
+                  <div class="comment-img"><span class="avatar">{{item.firstName?.charAt(0)}}{{item.lastName?.charAt(0)}}</span></div>
                   <div>
                     <h5><a href="">{{item.firstName}} {{item.lastName}}</a> <a href="#" class="reply"><i class="bi bi-reply-fill"></i> Reply</a></h5>
                     <time datetime="2020-01-01">{{item.commentDate | date}}</time>
