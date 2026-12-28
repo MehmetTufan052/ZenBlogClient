@@ -2,7 +2,7 @@
 
 **ZenBlogClient**, **Angular 20** ile geliştirilmiş modern, responsive ve oturum korumalı **ZenBlog** frontend uygulamasıdır.
 
-> Backend projesi için: [ZenBlogServer](<ZenBlogServer-Repo-URL>)
+> Backend projesi için: [ZenBlogServer](https://github.com/MehmetTufan052/ZenBlogServer.git)
 
 ---
 
